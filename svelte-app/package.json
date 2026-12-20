@@ -16,8 +16,6 @@
     "fmt:check": "prettier --check ."
   },
   "dependencies": {
-    "@sanity/client": "^7.16.0",
-    "@sanity/image-url": "^2.0.3",
     "motion": "^13.4.0",
     "tailwind-merge": "^3.7.0",
     "tailwind-variants": "^3.3.1"

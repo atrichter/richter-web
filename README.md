@@ -9,7 +9,6 @@ This site was built to be a professional portfolio and a personal home for proje
 | Folder | Description |
 | --- | --- |
 | [`svelte-app`](svelte-app) | **Current live site.** SvelteKit + Svelte 5 frontend, styled with Tailwind CSS. |
-| [`sanity-cms`](sanity-cms) | Headless CMS (Sanity Studio) that powers content for `svelte-app`. |
 | [`root`](root) | Previous static HTML/CSS/JS version of the site. **Legacy — scheduled for deletion.** Kept temporarily for reference only. |
 
 See each folder's own README for details on working in it.
