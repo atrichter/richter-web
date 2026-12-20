@@ -1,1 +1,0 @@
-export { componentNameField } from './componentName'

@@ -1,27 +1,13 @@
 # svelte-app
 
-The live site: [andrewtrichter.com](https://www.andrewtrichter.com/). SvelteKit + Svelte 5 frontend styled with Tailwind CSS v4. Content is fetched from the Sanity Studio in [`../sanity-cms`](../sanity-cms) rather than hardcoded.
+The live site: [andrewtrichter.com](https://www.andrewtrichter.com/). SvelteKit + Svelte 5 frontend styled with Tailwind CSS v4.
 
 ## Structure
 
-- **`src/routes/`** — pages. `+page.svelte`/`+page.server.ts` fetch content server-side; `[slug]/` handles generic CMS pages, `theme/` is a live swatch/style reference for the brand fonts and colors.
-- **`src/lib/cms/`** — `queries.ts` (GROQ queries) and `types.ts` (matching TypeScript types). Keep these in sync with the schema in `sanity-cms/schemaTypes/`.
-- **`src/lib/components/sanity/`** — components that render Sanity content: `StyledText` (single text + style), `BlockContent` (rich text — headings, paragraphs, links, images), `SanityImage` (responsive images), `Card`, `PageBuilder`, and section renderers under `sections/`.
+- **`src/routes/`** — pages, including the homepage, creative projects, and the theme reference.
 - **`src/lib/components/ui/`** — plain reusable UI primitives (e.g. `Button`).
-- **`src/lib/assets/images/`** — local image assets. Use Svelte's `enhanced:img` for local raster images displayed on pages; Vite generates responsive AVIF/WebP variants at build time. Sanity-hosted images use the Sanity CDN through `SanityImage`.
+- **`src/lib/assets/images/`** — local image assets. Use Svelte's `enhanced:img` for local raster images displayed on pages; Vite generates responsive AVIF/WebP variants at build time.
 - **`src/lib/theme.ts`** — brand fonts (STIX Two Text, Lato) and the named color palette. Prefer these tokens over raw hex values.
-- **`src/lib/sanity.ts`** — the Sanity client + image URL builder.
-
-## Environment variables
-
-Copy `.env.example` to `.env`:
-
-```env
-VITE_SANITY_PROJECT_ID=650bubqo
-VITE_SANITY_DATASET=development
-```
-
-Must be prefixed `VITE_` to be exposed to the browser. Defaults already point at the live project/dataset.
 
 ## Commands
 
@@ -47,8 +33,6 @@ yarn fmt / fmt:check  # prettier
 
 Currently on `@sveltejs/adapter-auto`, which auto-detects common platforms. If deploying somewhere it doesn't support, swap in the platform-specific [adapter](https://svelte.dev/docs/kit/adapters).
 
-## Adding a new page or section
+## Adding a page
 
-1. Add/extend a schema in `sanity-cms/schemaTypes/`.
-2. Add a matching GROQ query + type in `src/lib/cms/`.
-3. Render it with a route and/or component here, reusing `src/lib/components/sanity/` where possible.
+Create a route under `src/routes/` and reuse components from `src/lib/components/` where useful. Keep content in TypeScript or Svelte files and images in `src/lib/assets/images/`.
