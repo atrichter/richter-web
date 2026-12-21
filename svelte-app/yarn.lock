@@ -2413,6 +2413,30 @@ __metadata:
   languageName: node
   linkType: hard
 
+"richter-web@workspace:.":
+  version: 0.0.0-use.local
+  resolution: "richter-web@workspace:."
+  dependencies:
+    "@jis3r/icons": "npm:^2.9.0"
+    "@sveltejs/adapter-vercel": "npm:^6"
+    "@sveltejs/enhanced-img": "npm:0.11.0"
+    "@sveltejs/kit": "npm:^2.50.2"
+    "@sveltejs/vite-plugin-svelte": "npm:^6.2.4"
+    "@tailwindcss/vite": "npm:^4.3.3"
+    clsx: "npm:^2.1.1"
+    motion: "npm:^13.4.0"
+    prettier: "npm:^3.9.5"
+    prettier-plugin-svelte: "npm:^4.1.1"
+    svelte: "npm:^5.51.0"
+    svelte-check: "npm:^4.3.6"
+    tailwind-merge: "npm:^3.7.0"
+    tailwind-variants: "npm:^3.3.1"
+    tailwindcss: "npm:^4.3.3"
+    typescript: "npm:5.9.3"
+    vite: "npm:^7.3.1"
+  languageName: unknown
+  linkType: soft
+
 "rollup@npm:^4.43.0":
   version: 4.59.0
   resolution: "rollup@npm:4.59.0"
@@ -2682,30 +2706,6 @@ __metadata:
   checksum: 10c0/cf6408a18676c57ff2ed06b8a20dc64bb3e748e5c7e095332e6aecaa2b8422b1e94a739a8453bf65156a8a47afe23757ba4ab52d3ea3b62322dc40875763e17a
   languageName: node
   linkType: hard
-
-"svelte-app@workspace:.":
-  version: 0.0.0-use.local
-  resolution: "svelte-app@workspace:."
-  dependencies:
-    "@jis3r/icons": "npm:^2.9.0"
-    "@sveltejs/adapter-vercel": "npm:^6"
-    "@sveltejs/enhanced-img": "npm:0.11.0"
-    "@sveltejs/kit": "npm:^2.50.2"
-    "@sveltejs/vite-plugin-svelte": "npm:^6.2.4"
-    "@tailwindcss/vite": "npm:^4.3.3"
-    clsx: "npm:^2.1.1"
-    motion: "npm:^13.4.0"
-    prettier: "npm:^3.9.5"
-    prettier-plugin-svelte: "npm:^4.1.1"
-    svelte: "npm:^5.51.0"
-    svelte-check: "npm:^4.3.6"
-    tailwind-merge: "npm:^3.7.0"
-    tailwind-variants: "npm:^3.3.1"
-    tailwindcss: "npm:^4.3.3"
-    typescript: "npm:5.9.3"
-    vite: "npm:^7.3.1"
-  languageName: unknown
-  linkType: soft
 
 "svelte-check@npm:^4.3.6":
   version: 4.4.4
