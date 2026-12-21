@@ -27,7 +27,7 @@
     <h2 class="footer-heading">Connect</h2>
     <ul>
       <li>
-        <CopyButton class="text-gray hover:text-slate" value="contact@andrewtrichter.com">Email</CopyButton>
+        <CopyButton class="text-gray hover:text-slate" value="andrewrichter22@gmail.com">Email</CopyButton>
       </li>
       <li>
         <Link class="text-gray hover:text-slate" external href="https://github.com/atrichter/richter-website">
