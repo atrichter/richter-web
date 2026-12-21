@@ -48,15 +48,18 @@
   const labelPressed = $derived(pressed && !animation.keyboardPressed)
   const showCopied = $derived(clipboard.status === 'copied' && !labelPressed)
   const labelId = $props.id()
+  const buttonClass = $derived(
+    variant
+      ? cn(buttonVariants({ variant, size }), 'group/link gap-0', underlineStyles(underline), className)
+      : linkStyles(underline, className)
+  )
 </script>
 
 <button
   {...rest}
   type="button"
   style:--copy-transition-duration={`${COPY_TRANSITION_MS}ms`}
-  class={variant
-    ? cn(buttonVariants({ variant, size }), 'group/link gap-0', underlineStyles(underline), className)
-    : linkStyles(underline, className)}
+  class={buttonClass}
   aria-labelledby={rest['aria-labelledby'] ?? (rest['aria-label'] ? undefined : labelId)}
   {...events}
   onclick={async (event) => {
