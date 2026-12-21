@@ -649,6 +649,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@jis3r/icons@npm:^2.9.0":
+  version: 2.9.0
+  resolution: "@jis3r/icons@npm:2.9.0"
+  peerDependencies:
+    svelte: ^5.0.0
+  checksum: 10c0/9fcb81294c1c19e6b7d5f12ff93ad75b6992f30b3c50e5f08f5aafbe833eccd902ce45761b4e49ac8d6bc187f968d9d3a9366110e5f530ade6d54b5746f66e7a
+  languageName: node
+  linkType: hard
+
 "@jridgewell/gen-mapping@npm:^0.3.5":
   version: 0.3.13
   resolution: "@jridgewell/gen-mapping@npm:0.3.13"
@@ -2678,6 +2687,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "svelte-app@workspace:."
   dependencies:
+    "@jis3r/icons": "npm:^2.9.0"
     "@sveltejs/adapter-vercel": "npm:^6"
     "@sveltejs/enhanced-img": "npm:0.11.0"
     "@sveltejs/kit": "npm:^2.50.2"
