@@ -24,9 +24,18 @@
     <h2 class="col-span-4 lg:col-span-12">Typography</h2>
 
     {#each Object.entries(themeFonts) as [, font]}
-      <Card class="col-span-4 lg:col-span-6" padding={8}>
-        <h3 class="m-0" style:font-family="{font.name}, {font.fallback}">{font.name}</h3>
-        <p class="m-0">
+      <Card
+        class="col-span-4 lg:col-span-6"
+        padding={8}
+        href={font.googleFontsUrl}
+        linkLabel="View {font.name} on Google Fonts"
+        target="_blank"
+        icon={ArrowUpRight}
+        iconColor="gray"
+        iconPosition="top-right"
+      >
+        <h3 class="mt-0" style:font-family="{font.name}, {font.fallback}">{font.name}</h3>
+        <p class="mb-0">
           {#each Object.entries(font.weights) as [weightName, weightValue]}
             <span
               class="capitalize inline-block whitespace-nowrap mr-4 text-2xl"

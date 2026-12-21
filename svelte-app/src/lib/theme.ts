@@ -1,6 +1,7 @@
 export const themeFonts = {
   stix: {
     name: 'STIX Two Text',
+    googleFontsUrl: 'https://fonts.google.com/specimen/STIX+Two+Text',
     fallback: 'serif',
     weights: {
       regular: 400,
@@ -11,6 +12,7 @@ export const themeFonts = {
   },
   lato: {
     name: 'Lato',
+    googleFontsUrl: 'https://fonts.google.com/specimen/Lato',
     fallback: 'sans-serif',
     weights: {
       thin: 100,
