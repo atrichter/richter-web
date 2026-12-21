@@ -105,7 +105,7 @@
             <div class="aspect-square w-full" style:background={hex}></div>
           {/snippet}
           <p class="m-0 font-lato font-bold capitalize">{name}</p>
-          <CopyButton value={hex} aria-label="Copy {name} hex code" class="text-xs text-gray">{hex}</CopyButton>
+          <CopyButton value={hex} aria-label="Copy {name} hex code {hex}" class="text-xs text-gray">{hex}</CopyButton>
         </Card>
       {/each}
     </div>

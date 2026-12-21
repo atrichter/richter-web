@@ -69,7 +69,7 @@
     iconColor?: CardColor
     iconOpacity?: number
     iconAnimation?: IconAnimationMode
-    color?: CardColor
+    backgroundColor?: CardColor
     variant?: CardVariant
     border?: boolean
     radius?: CardRadius
@@ -88,7 +88,7 @@
     class: className,
     bodyClass,
     mediaClass,
-    color,
+    backgroundColor,
     icon: Icon,
     iconPosition = 'top-right',
     iconSize = 20,
@@ -130,12 +130,29 @@
     cardVariants({ variant, radius, shadow, orientation }),
     border !== undefined && (border ? 'border border-border' : 'border-0'),
     radius && radius !== 'none' && 'overflow-hidden',
-    color && '[&_:is(h1,h2,h3,h4,h5,h6,p)]:text-inherit',
+    backgroundColor && 'card-colored',
     className
   )}
-  style:background-color={color ? themeColors[color] : undefined}
-  style:color={color ? contrastingText(themeColors[color]) : undefined}
+  style:background-color={backgroundColor ? themeColors[backgroundColor] : undefined}
+  style:color={backgroundColor ? contrastingText(themeColors[backgroundColor]) : undefined}
 >
+  {#if href}
+    <a
+      onfocus={animation.focus}
+      onblur={animation.blur}
+      onkeydown={(event) => {
+        if (event.key === 'Enter' && !event.repeat) animation.press()
+      }}
+      onkeyup={(event) => {
+        if (event.key === 'Enter') animation.release()
+      }}
+      {href}
+      {target}
+      rel={target === '_blank' ? 'noopener noreferrer' : undefined}
+      aria-label={linkLabel}
+      class="card-link absolute inset-0 z-10 focus-visible:outline-2 focus-visible:-outline-offset-2"
+    ></a>
+  {/if}
   {#if media}
     <div
       class={cn(
@@ -175,35 +192,24 @@
       <Icon size={iconSize} animate={animation.animate} />
     </div>
   {/if}
-  {#if href}
-    <a
-      onfocus={animation.focus}
-      onblur={animation.blur}
-      onkeydown={(event) => {
-        if (event.key === 'Enter' && !event.repeat) animation.press()
-      }}
-      onkeyup={(event) => {
-        if (event.key === 'Enter') animation.release()
-      }}
-      {href}
-      {target}
-      rel={target === '_blank' ? 'noopener noreferrer' : undefined}
-      aria-label={linkLabel}
-      class="card-link absolute inset-0 z-10 focus-visible:outline-2 focus-visible:-outline-offset-2"
-    ></a>
-  {/if}
 </div>
 
 <style>
+  @layer components {
+    :global(.card-colored :where(h1, h2, h3, h4, h5, h6, p)) {
+      color: inherit;
+    }
+  }
+
   @media (prefers-reduced-motion: no-preference) {
     .card:has(> .card-link) .card-media :global(img),
     .card:has(> .card-link) .card-media :global(video) {
       transition: transform 300ms ease;
     }
 
-    .card:has(> .card-link:hover) .card-media :global(img),
+    .card:has(> .card-link):hover .card-media :global(img),
     .card:has(> .card-link:focus-visible) .card-media :global(img),
-    .card:has(> .card-link:hover) .card-media :global(video),
+    .card:has(> .card-link):hover .card-media :global(video),
     .card:has(> .card-link:focus-visible) .card-media :global(video) {
       transform: scale(1.05);
     }

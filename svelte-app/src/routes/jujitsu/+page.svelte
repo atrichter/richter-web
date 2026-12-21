@@ -299,15 +299,13 @@
                 target="_blank"
               >
                 {#snippet media()}
-                  <div class="overflow-hidden">
-                    <enhanced:img
-                      class="aspect-square w-full object-cover"
-                      sizes="(min-width: 64rem) 17vw, (min-width: 32rem) 25vw, 50vw"
-                      src={images[`/src/lib/assets/images/jujitsu/${tournament.image}`].default}
-                      alt={tournament.title}
-                      loading="lazy"
-                    />
-                  </div>
+                  <enhanced:img
+                    class="aspect-square w-full object-cover"
+                    sizes="(min-width: 64rem) 17vw, (min-width: 32rem) 25vw, 50vw"
+                    src={images[`/src/lib/assets/images/jujitsu/${tournament.image}`].default}
+                    alt=""
+                    loading="lazy"
+                  />
                 {/snippet}
                 <h3 class="my-0 text-base">{tournament.title}</h3>
                 <small>
