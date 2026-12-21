@@ -132,10 +132,10 @@
     </div>
 
     <div class="col-span-4 lg:col-span-12 flex flex-wrap items-center gap-3">
-      <Button size="icon-xs" aria-label="Extra small plus icon">+</Button>
-      <Button size="icon-sm" aria-label="Small plus icon">+</Button>
-      <Button size="icon" aria-label="Plus icon">+</Button>
-      <Button size="icon-lg" aria-label="Large plus icon">+</Button>
+      <Button size="icon-xs" radius="md" aria-label="Extra small plus icon">+</Button>
+      <Button size="icon-sm" radius="md" aria-label="Small plus icon">+</Button>
+      <Button size="icon" radius="md" aria-label="Plus icon">+</Button>
+      <Button size="icon-lg" radius="md" aria-label="Large plus icon">+</Button>
       <Button variant="secondary">
         <span aria-hidden="true">+</span>
         With icon

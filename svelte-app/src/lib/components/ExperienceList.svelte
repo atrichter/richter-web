@@ -38,16 +38,16 @@
       </p>
       <div class="col-start-1 row-start-1 place-items-center self-start lg:col-start-10 lg:justify-self-end">
         <Button
-          variant="outline"
+          variant="accent"
           size="icon-lg"
-          class="hover:bg-(--accent)! hover:text-(--color-paper)!"
-          style={`--accent: ${item.accentColor}; border-color: var(--accent); color: var(--accent);`}
+          radius="md"
+          style={`--accent: ${item.accentColor};`}
           href={item.website}
           target="_blank"
           rel="noreferrer"
           aria-label={`Visit ${item.title} website`}
         >
-          <svelte:component this={item.icon} class="size-5" />
+          <item.icon class="size-5" />
         </Button>
       </div>
     </li>
