@@ -76,7 +76,7 @@
     shadow,
     orientation = 'top',
     padding = 4,
-    gap = 2,
+    gap = 0,
     media,
     children,
     href,
