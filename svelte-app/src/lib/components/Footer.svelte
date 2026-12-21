@@ -63,6 +63,14 @@
     padding: 0;
   }
 
+  li {
+    margin: var(--spacing-1) 0;
+  }
+
+  li:first-child {
+    margin-top: var(--spacing-4);
+  }
+
   li::before {
     content: none;
   }
