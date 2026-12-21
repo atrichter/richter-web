@@ -11,7 +11,7 @@
     <p class="text-gray">Portland, OR</p>
   </div>
 
-  <div class="col-span-2 lg:col-span-2 lg:col-start-9">
+  <div class="col-span-4 lg:col-span-2 lg:col-start-9">
     <h2 class="footer-heading">Explore</h2>
     <ul>
       <li>
@@ -23,7 +23,7 @@
     </ul>
   </div>
 
-  <div class="col-span-2 lg:col-span-2 lg:col-start-11">
+  <div class="col-span-4 lg:col-span-2 lg:col-start-11">
     <h2 class="footer-heading">Connect</h2>
     <ul>
       <li>
