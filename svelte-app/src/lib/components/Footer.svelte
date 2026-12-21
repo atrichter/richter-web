@@ -15,10 +15,10 @@
     <h2 class="footer-heading">Explore</h2>
     <ul>
       <li>
-        <Link class="text-gray hover:text-slate" icon={ArrowRight} href="/theme">Theme</Link>
+        <Link class="text-gray hover:text-slate" external href="/resume.pdf">Resume</Link>
       </li>
       <li>
-        <Link class="text-gray hover:text-slate" external href="/resume.pdf">Resume</Link>
+        <Link class="text-gray hover:text-slate" icon={ArrowRight} href="/theme">Theme</Link>
       </li>
     </ul>
   </div>
@@ -61,6 +61,14 @@
     list-style: none;
     margin: 0;
     padding: 0;
+  }
+
+  li {
+    margin: var(--spacing-1) 0;
+  }
+
+  li:first-child {
+    margin-top: var(--spacing-4);
   }
 
   li::before {
