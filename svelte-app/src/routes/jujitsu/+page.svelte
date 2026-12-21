@@ -1,5 +1,6 @@
 <script lang="ts">
   import { reveal } from '$lib/actions/reveal'
+  import Card from '$lib/components/ui/Card.svelte'
   import glassCaseUrl from '$lib/assets/images/jujitsu/glassCase.gif?url'
   import teamRankingsUrl from '$lib/assets/images/jujitsu/usaUltimate-teamRankings-dIII-2020.pdf?url'
 
@@ -290,36 +291,30 @@
           </h2>
           {#each season.tournaments as tournament}
             <div class="col-span-2 min-w-0 pb-5 sm:col-span-1 lg:col-span-2">
-              <a
-                class="group block overflow-hidden rounded-xl bg-muted"
-                href={assetUrl(tournament.gallery)}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="View {tournament.title} photos"
-              >
-                <enhanced:img
-                  class="aspect-square w-full object-cover transition-transform duration-300 group-hover:scale-[1.05]"
-                  sizes="(min-width: 64rem) 17vw, (min-width: 32rem) 25vw, 50vw"
-                  src={images[`/src/lib/assets/images/jujitsu/${tournament.image}`].default}
-                  alt={tournament.title}
-                  loading="lazy"
-                />
-              </a>
-              <h3 class="mt-3 mb-0">
-                <a class="text-ink font-bold" href={assetUrl(tournament.gallery)} target="_blank" rel="noreferrer">
-                  {tournament.title}
-                </a>
-              </h3>
-              <small>
-                {#if tournament.placement && tournament.placementUrl}
-                  <a class="text-gray" href={assetUrl(tournament.placementUrl)} target="_blank" rel="noreferrer">
-                    {tournament.placement}
-                  </a>
-                  <span aria-hidden="true"> | </span>
-                {/if}
-                {tournament.items}
-                {tournament.items === 1 ? 'item' : 'items'}
-              </small>
+              <Card href={assetUrl(tournament.gallery)} linkLabel="View {tournament.title} photos" target="_blank">
+                {#snippet media()}
+                  <div class="overflow-hidden">
+                    <enhanced:img
+                      class="aspect-square w-full object-cover"
+                      sizes="(min-width: 64rem) 17vw, (min-width: 32rem) 25vw, 50vw"
+                      src={images[`/src/lib/assets/images/jujitsu/${tournament.image}`].default}
+                      alt={tournament.title}
+                      loading="lazy"
+                    />
+                  </div>
+                {/snippet}
+                <h3 class="my-0 text-base">{tournament.title}</h3>
+                <small>
+                  {#if tournament.placement && tournament.placementUrl}
+                    <a class="text-gray" href={assetUrl(tournament.placementUrl)} target="_blank" rel="noreferrer">
+                      {tournament.placement}
+                    </a>
+                    <span aria-hidden="true"> | </span>
+                  {/if}
+                  {tournament.items}
+                  {tournament.items === 1 ? 'item' : 'items'}
+                </small>
+              </Card>
             </div>
           {/each}
         </div>
