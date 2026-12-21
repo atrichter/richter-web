@@ -1,6 +1,7 @@
 <script lang="ts">
   import { reveal } from '$lib/actions/reveal'
   import Card from '$lib/components/ui/Card.svelte'
+  import ArrowUpRight from '@jis3r/icons/icons/arrow-up-right'
   import glassCaseUrl from '$lib/assets/images/jujitsu/glassCase.gif?url'
   import teamRankingsUrl from '$lib/assets/images/jujitsu/usaUltimate-teamRankings-dIII-2020.pdf?url'
 
@@ -270,7 +271,7 @@
       <h1>Truman State Ultimate</h1>
       <p>
         I joined JujiTSU college men's club ultimate frisbee team in 2016 and served as captain, PR, photographer, and
-        designer.
+        designer during my time at Truman State University.
       </p>
       <p>
         Photo albums are linked on this page, original files for logos, posters, and more can be found <a
@@ -291,7 +292,12 @@
           </h2>
           {#each season.tournaments as tournament}
             <div class="col-span-2 min-w-0 pb-5 sm:col-span-1 lg:col-span-2">
-              <Card href={assetUrl(tournament.gallery)} linkLabel="View {tournament.title} photos" target="_blank">
+              <Card
+                icon={ArrowUpRight}
+                href={assetUrl(tournament.gallery)}
+                linkLabel="View {tournament.title} photos"
+                target="_blank"
+              >
                 {#snippet media()}
                   <div class="overflow-hidden">
                     <enhanced:img
