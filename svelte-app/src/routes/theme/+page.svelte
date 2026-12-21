@@ -6,7 +6,6 @@
   import CopyButton from '$lib/components/ui/CopyButton.svelte'
   import Link from '$lib/components/ui/Link.svelte'
   import Button from '$lib/components/ui/Button.svelte'
-  import Card from '$lib/components/ui/Card.svelte'
   import { themeColors, themeFonts } from '$lib/theme'
 </script>
 
