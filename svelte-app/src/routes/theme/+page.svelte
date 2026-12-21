@@ -93,21 +93,19 @@
     </div>
   </section>
 
-  <section use:reveal class:reveal class="colors container layout-grid">
-    <div class="col-span-4 lg:col-span-12 mb-8">
-      <h2>Color Palette</h2>
-      <p>Pairs of inverse colors.</p>
+  <section use:reveal class:reveal class="links container layout-grid">
+    <div class="col-span-4 lg:col-span-12">
+      <h2 id="links">Links</h2>
     </div>
-    <div class="col-span-4 sm:col-span-2 lg:col-span-4 grid grid-cols-2 gap-4">
-      {#each Object.entries(themeColors) as [name, hex]}
-        <Card padding={3} gap={0} class="bg-white shadow-sm">
-          {#snippet media()}
-            <div class="aspect-square w-full" style:background={hex}></div>
-          {/snippet}
-          <p class="m-0 font-lato font-bold capitalize">{name}</p>
-          <CopyButton value={hex} aria-label="Copy {name} hex code {hex}" class="text-xs text-gray">{hex}</CopyButton>
-        </Card>
-      {/each}
+
+    <div class="col-span-4 lg:col-span-12 flex flex-wrap items-center gap-6">
+      <Link href="#links" underline="hover">Underlined</Link>
+      <Link href="#links" icon={ArrowRight}>Left</Link>
+      <Link href="#links" icon={ArrowUpRight} iconPosition="right">Right</Link>
+      <Link href="#links" icon={ArrowRight} iconAnimation="hold" iconVisibility="always">Hold</Link>
+      <Link href="#links" icon={ArrowRight} iconAnimation="pulse" iconVisibility="always">Pulse</Link>
+      <Link href="#links" icon={ArrowRight} iconAnimation="loop" iconVisibility="always">Loop</Link>
+      <CopyButton value="copied text">Copy</CopyButton>
     </div>
   </section>
 
@@ -152,19 +150,21 @@
     </div>
   </section>
 
-  <section use:reveal class:reveal class="links container layout-grid">
-    <div class="col-span-4 lg:col-span-12">
-      <h2 id="links">Links</h2>
+  <section use:reveal class:reveal class="colors container layout-grid">
+    <div class="col-span-4 lg:col-span-12 mb-8">
+      <h2>Color Palette</h2>
+      <p>Pairs of inverse colors.</p>
     </div>
-
-    <div class="col-span-4 lg:col-span-12 flex flex-wrap items-center gap-6">
-      <Link href="#links" underline="hover">Underlined</Link>
-      <Link href="#links" icon={ArrowRight}>Left</Link>
-      <Link href="#links" icon={ArrowUpRight} iconPosition="right">Right</Link>
-      <Link href="#links" icon={ArrowRight} iconAnimation="hold" iconVisibility="always">Hold</Link>
-      <Link href="#links" icon={ArrowRight} iconAnimation="pulse" iconVisibility="always">Pulse</Link>
-      <Link href="#links" icon={ArrowRight} iconAnimation="loop" iconVisibility="always">Loop</Link>
-      <CopyButton value="copied text">Copy</CopyButton>
+    <div class="col-span-4 sm:col-span-2 lg:col-span-4 grid grid-cols-2 gap-4">
+      {#each Object.entries(themeColors) as [name, hex]}
+        <Card padding={3} gap={0} class="bg-white shadow-sm">
+          {#snippet media()}
+            <div class="aspect-square w-full" style:background={hex}></div>
+          {/snippet}
+          <p class="m-0 font-lato font-bold capitalize">{name}</p>
+          <CopyButton value={hex} aria-label="Copy {name} hex code {hex}" class="text-xs text-gray">{hex}</CopyButton>
+        </Card>
+      {/each}
     </div>
   </section>
 </main>
