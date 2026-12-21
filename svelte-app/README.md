@@ -31,7 +31,7 @@ yarn fmt / fmt:check  # prettier
 
 ## Deploying
 
-Currently on `@sveltejs/adapter-auto`, which auto-detects common platforms. If deploying somewhere it doesn't support, swap in the platform-specific [adapter](https://svelte.dev/docs/kit/adapters).
+The app uses `@sveltejs/adapter-vercel` for deployment on Vercel.
 
 ## Adding a page
 

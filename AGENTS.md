@@ -20,7 +20,7 @@ If a task doesn't specify which app, assume `svelte-app/`. Each folder above als
 - SvelteKit 2 + Svelte 5 (runes), TypeScript, Vite 7
 - Styling: Tailwind CSS v4 (via `@tailwindcss/vite`), plus `tailwind-merge` / `tailwind-variants` for variant-driven components
 - Content: local TypeScript and Svelte files
-- Adapter: `@sveltejs/adapter-auto` (not yet pinned to a specific deploy target)
+- Adapter: `@sveltejs/adapter-vercel` for Vercel
 
 **Package manager: Yarn 4 (via Corepack).** Never use npm or Yarn 1. Don't add a `package-lock.json`.
 
