@@ -1,12 +1,13 @@
 <script lang="ts">
   import ArrowRight from '@jis3r/icons/icons/arrow-right'
   import ArrowUpRight from '@jis3r/icons/icons/arrow-up-right'
-  import ColorSwatch from '$lib/components/ColorSwatch.svelte'
+
   import { reveal } from '$lib/actions/reveal'
-  import CopyButton from '$lib/components/ui/CopyButton.svelte'
-  import Link from '$lib/components/ui/Link.svelte'
-  import Button from '$lib/components/ui/Button.svelte'
   import { themeColors, themeFonts } from '$lib/theme'
+  import Card from '$lib/components/ui/Card.svelte'
+  import Button from '$lib/components/ui/Button.svelte'
+  import Link from '$lib/components/ui/Link.svelte'
+  import CopyButton from '$lib/components/ui/CopyButton.svelte'
 </script>
 
 <svelte:head>
@@ -23,12 +24,21 @@
     <h2 class="col-span-4 lg:col-span-12">Typography</h2>
 
     {#each Object.entries(themeFonts) as [, font]}
-      <div class="col-span-4 lg:col-span-6">
-        <h3 style:font-family="{font.name}, {font.fallback}">{font.name}</h3>
-        <p>
+      <Card
+        class="col-span-4 lg:col-span-6"
+        padding={8}
+        href={font.googleFontsUrl}
+        linkLabel="View {font.name} on Google Fonts"
+        target="_blank"
+        icon={ArrowUpRight}
+        iconColor="gray"
+        iconPosition="top-right"
+      >
+        <h3 class="mt-0" style:font-family="{font.name}, {font.fallback}">{font.name}</h3>
+        <p class="mb-0">
           {#each Object.entries(font.weights) as [weightName, weightValue]}
             <span
-              class="capitalize inline-block whitespace-nowrap mr-4 text-3xl"
+              class="capitalize inline-block whitespace-nowrap mr-4 text-2xl"
               style:font-family="{font.name}, {font.fallback}"
               style:font-weight={weightValue}
             >
@@ -37,7 +47,7 @@
             </span>
             <br class="sm:hidden" />
             <span
-              class="italic capitalize inline-block whitespace-nowrap mr-4 text-3xl"
+              class="italic capitalize inline-block whitespace-nowrap mr-4 text-2xl"
               style:font-family="{font.name}, {font.fallback}"
               style:font-weight={weightValue}
             >
@@ -47,7 +57,7 @@
             <br class="sm:hidden" />
           {/each}
         </p>
-      </div>
+      </Card>
     {/each}
 
     <div class="col-span-4 lg:col-span-6">
@@ -88,9 +98,15 @@
       <h2>Color Palette</h2>
       <p>Pairs of inverse colors.</p>
     </div>
-    <div class="col-span-2 lg:col-span-4 grid grid-cols-2 gap-4">
+    <div class="col-span-4 sm:col-span-2 lg:col-span-4 grid grid-cols-2 gap-4">
       {#each Object.entries(themeColors) as [name, hex]}
-        <ColorSwatch {name} {hex} />
+        <Card padding={3} gap={0} class="bg-white shadow-sm">
+          {#snippet media()}
+            <div class="aspect-square w-full" style:background={hex}></div>
+          {/snippet}
+          <p class="m-0 font-lato font-bold capitalize">{name}</p>
+          <CopyButton value={hex} aria-label="Copy {name} hex code {hex}" class="text-xs text-gray">{hex}</CopyButton>
+        </Card>
       {/each}
     </div>
   </section>
