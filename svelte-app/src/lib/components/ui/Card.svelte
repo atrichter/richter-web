@@ -36,6 +36,14 @@
     defaultVariants: { variant: 'default', orientation: 'top' },
   })
 
+  const iconPositions = {
+    'top-left': 'items-start justify-start',
+    'top-right': 'items-start justify-end',
+    'bottom-left': 'items-end justify-start',
+    'bottom-right': 'items-end justify-end',
+  } as const
+
+  export type CardIconPosition = keyof typeof iconPositions
   export type CardColor = keyof typeof themeColors
   export type CardVariant = VariantProps<typeof cardVariants>['variant']
   export type CardRadius = VariantProps<typeof cardVariants>['radius']
@@ -44,16 +52,23 @@
 </script>
 
 <script lang="ts">
-  import type { Snippet } from 'svelte'
+  import type { Component, Snippet } from 'svelte'
   import type { HTMLAnchorAttributes } from 'svelte/elements'
   import { spacingClasses, type Spacing } from '$lib/spacing'
   import { cn } from '$lib/utils'
   import { contrastingText } from '$lib/theme'
+  import { useIconAnimation, type IconAnimationMode } from './useIconAnimation.svelte.js'
 
   type Props = {
     class?: string
     bodyClass?: string
     mediaClass?: string
+    icon?: Component<{ size?: number; animate?: boolean }>
+    iconPosition?: CardIconPosition
+    iconSize?: number
+    iconColor?: CardColor
+    iconOpacity?: number
+    iconAnimation?: IconAnimationMode
     color?: CardColor
     variant?: CardVariant
     border?: boolean
@@ -74,6 +89,12 @@
     bodyClass,
     mediaClass,
     color,
+    icon: Icon,
+    iconPosition = 'top-right',
+    iconSize = 20,
+    iconColor = 'paper',
+    iconOpacity = 0.9,
+    iconAnimation = 'pulse',
     variant = 'default',
     border,
     radius,
@@ -87,9 +108,23 @@
     linkLabel,
     target,
   }: Props = $props()
+
+  const animation = useIconAnimation(
+    () => 0,
+    () => iconAnimation
+  )
 </script>
 
+<!-- Pointer events animate a decorative icon; the card link handles keyboard focus. -->
+<!-- svelte-ignore a11y_no_static_element_interactions -->
 <div
+  onpointerenter={animation.pointerenter}
+  onpointerleave={animation.pointerleave}
+  onpointerdown={(event) => {
+    if (event.button === 0) animation.press()
+  }}
+  onpointerup={animation.release}
+  onpointercancel={animation.release}
   class={cn(
     'card',
     cardVariants({ variant, radius, shadow, orientation }),
@@ -126,8 +161,30 @@
       {@render children()}
     </div>
   {/if}
+  {#if Icon}
+    <div
+      class={cn(
+        'pointer-events-none absolute inset-0 z-20 flex drop-shadow-md',
+        spacingClasses[padding].padding,
+        iconPositions[iconPosition]
+      )}
+      style:color={themeColors[iconColor]}
+      style:opacity={iconOpacity}
+      aria-hidden="true"
+    >
+      <Icon size={iconSize} animate={animation.animate} />
+    </div>
+  {/if}
   {#if href}
     <a
+      onfocus={animation.focus}
+      onblur={animation.blur}
+      onkeydown={(event) => {
+        if (event.key === 'Enter' && !event.repeat) animation.press()
+      }}
+      onkeyup={(event) => {
+        if (event.key === 'Enter') animation.release()
+      }}
       {href}
       {target}
       rel={target === '_blank' ? 'noopener noreferrer' : undefined}
