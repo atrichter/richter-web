@@ -1,7 +1,12 @@
 <script lang="ts">
+  import ArrowRight from '@jis3r/icons/icons/arrow-right'
+  import ArrowUpRight from '@jis3r/icons/icons/arrow-up-right'
   import ColorSwatch from '$lib/components/ColorSwatch.svelte'
   import { reveal } from '$lib/actions/reveal'
+  import CopyButton from '$lib/components/ui/CopyButton.svelte'
+  import Link from '$lib/components/ui/Link.svelte'
   import Button from '$lib/components/ui/Button.svelte'
+  import Card from '$lib/components/ui/Card.svelte'
   import { themeColors, themeFonts } from '$lib/theme'
 </script>
 
@@ -94,7 +99,6 @@
   <section use:reveal class:reveal class="buttons container layout-grid">
     <div class="col-span-4 lg:col-span-12">
       <h2>Buttons</h2>
-      <p>Variants, sizes, icons, and states.</p>
     </div>
 
     <div class="col-span-4 lg:col-span-12 flex flex-wrap items-center gap-3">
@@ -103,7 +107,6 @@
       <Button variant="secondary">Secondary</Button>
       <Button variant="ghost">Ghost</Button>
       <Button variant="destructive">Destructive</Button>
-      <Button variant="link" href="/">Link</Button>
     </div>
 
     <div class="col-span-4 lg:col-span-12 flex flex-wrap items-center gap-3">
@@ -130,7 +133,48 @@
 
     <div class="col-span-4 lg:col-span-12 flex flex-wrap items-center gap-3">
       <Button disabled>Disabled</Button>
-      <Button variant="outline" href="/" disabled>Disabled link</Button>
+      <Button variant="outline" disabled>Disabled</Button>
+    </div>
+  </section>
+
+  <section use:reveal class:reveal class="links container layout-grid">
+    <div class="col-span-4 lg:col-span-12">
+      <h2 id="links">Links</h2>
+    </div>
+
+    <div class="col-span-4 lg:col-span-12 flex flex-wrap items-center gap-6">
+      <Link href="#links" underline>Underlined</Link>
+      <Link href="#links" icon={ArrowRight}>Left</Link>
+      <Link href="#links" icon={ArrowUpRight} iconPosition="right">Right</Link>
+      <Link href="#links" icon={ArrowRight} iconAnimation="hold" iconVisibility="always">Hold</Link>
+      <Link href="#links" icon={ArrowRight} iconAnimation="pulse" iconVisibility="always">Pulse</Link>
+      <Link href="#links" icon={ArrowRight} iconAnimation="loop" iconVisibility="always">Loop</Link>
+      <CopyButton value="contact@andrewtrichter.com">Copy</CopyButton>
+    </div>
+  </section>
+
+  <section class="cards container layout-grid">
+    <div class="col-span-4 lg:col-span-12">
+      <h2>Cards</h2>
+      <p>Reusable UI card with optional media, text, and link.</p>
+    </div>
+
+    <div class="col-span-4 lg:col-span-4">
+      <Card>
+        <h3 class="mt-0">Card example</h3>
+        <h4>This is a card</h4>
+        <p>Put any markup in the body. The shell only handles the frame, media slot, and padding.</p>
+        <a href="/">Go home</a>
+      </Card>
+    </div>
+    <div class="col-span-4 lg:col-span-4">
+      <Card>
+        {#snippet media()}
+          <img src="/web-app-manifest-512x512.png" alt="" />
+        {/snippet}
+        <h3 class="mt-0">With media</h3>
+        <p>Pass a media snippet for content above the padded body.</p>
+      </Card>
     </div>
   </section>
 </main>

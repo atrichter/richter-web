@@ -1,5 +1,7 @@
 <script lang="ts">
-  import Button from '$lib/components/ui/Button.svelte'
+  import CopyButton from '$lib/components/ui/CopyButton.svelte'
+  import Link from '$lib/components/ui/Link.svelte'
+  import ArrowRight from '@jis3r/icons/icons/arrow-right'
   import { reveal } from '$lib/actions/reveal'
 </script>
 
@@ -12,17 +14,11 @@
   <div class="col-span-2 lg:col-span-2 lg:col-start-9">
     <h2 class="footer-heading">Explore</h2>
     <ul>
-      <li><Button variant="link" class="px-0 text-gray hover:text-slate" href="/theme">Theme</Button></li>
       <li>
-        <Button
-          variant="link"
-          class="px-0 text-gray hover:text-slate"
-          href="/resume.pdf"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Resume
-        </Button>
+        <Link class="text-gray hover:text-slate" icon={ArrowRight} href="/theme">Theme</Link>
+      </li>
+      <li>
+        <Link class="text-gray hover:text-slate" external href="/resume.pdf">Resume</Link>
       </li>
     </ul>
   </div>
@@ -31,31 +27,17 @@
     <h2 class="footer-heading">Connect</h2>
     <ul>
       <li>
-        <Button variant="link" class="px-0 text-gray hover:text-slate" href="mailto:contact@andrewtrichter.com">
-          Email
-        </Button>
+        <CopyButton class="text-gray hover:text-slate" value="contact@andrewtrichter.com">Email</CopyButton>
       </li>
       <li>
-        <Button
-          variant="link"
-          class="px-0 text-gray hover:text-slate"
-          href="https://github.com/atrichter/richter-website"
-          target="_blank"
-          rel="noreferrer"
-        >
+        <Link class="text-gray hover:text-slate" external href="https://github.com/atrichter/richter-website">
           Github
-        </Button>
+        </Link>
       </li>
       <li>
-        <Button
-          variant="link"
-          class="px-0 text-gray hover:text-slate"
-          href="https://www.linkedin.com/in/andrewtrichter/"
-          target="_blank"
-          rel="noreferrer"
-        >
+        <Link class="text-gray hover:text-slate" external href="https://www.linkedin.com/in/andrewtrichter/">
           LinkedIn
-        </Button>
+        </Link>
       </li>
     </ul>
   </div>
