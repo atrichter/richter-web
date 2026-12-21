@@ -143,13 +143,13 @@
     </div>
 
     <div class="col-span-4 lg:col-span-12 flex flex-wrap items-center gap-6">
-      <Link href="#links" underline>Underlined</Link>
+      <Link href="#links" underline="hover">Underlined</Link>
       <Link href="#links" icon={ArrowRight}>Left</Link>
       <Link href="#links" icon={ArrowUpRight} iconPosition="right">Right</Link>
       <Link href="#links" icon={ArrowRight} iconAnimation="hold" iconVisibility="always">Hold</Link>
       <Link href="#links" icon={ArrowRight} iconAnimation="pulse" iconVisibility="always">Pulse</Link>
       <Link href="#links" icon={ArrowRight} iconAnimation="loop" iconVisibility="always">Loop</Link>
-      <CopyButton value="contact@andrewtrichter.com">Copy</CopyButton>
+      <CopyButton value="copied text">Copy</CopyButton>
     </div>
   </section>
 

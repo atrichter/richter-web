@@ -22,7 +22,7 @@
     iconVisibility,
     iconSize = 16,
     iconAnimation = 'press',
-    underline = false,
+    underline = 'none',
     class: className,
     children,
     target,
@@ -39,8 +39,10 @@
     ...rest
   }: Props = $props()
 
+  const visibility = $derived(iconVisibility ?? 'hover')
+
   const animation = useIconAnimation(
-    () => (iconVisibility === 'always' ? 0 : LINK_REVEAL_DURATION_MS - ICON_ANIMATION_LEAD_MS),
+    () => (visibility === 'always' ? 0 : LINK_REVEAL_DURATION_MS - ICON_ANIMATION_LEAD_MS),
     () => iconAnimation
   )
 </script>
@@ -51,7 +53,6 @@
   target={target ?? (external ? '_blank' : undefined)}
   rel={rel ?? (external ? 'noopener noreferrer' : undefined)}
   class={linkStyles(underline, className)}
-  data-visible={iconVisibility ?? 'hover'}
   onpointerenter={(event) => {
     animation.pointerenter(event)
     onpointerenter?.(event)
@@ -92,10 +93,11 @@
   <LinkContent
     icon={icon ?? (external ? ArrowUpRight : undefined)}
     iconPosition={iconPosition ?? 'left'}
-    iconVisibility={iconVisibility ?? 'hover'}
+    iconVisibility={visibility}
     {iconSize}
     animate={animation.animate}
   >
     {@render children?.()}
   </LinkContent>
+  {#if external && (target ?? '_blank') === '_blank'}<span class="sr-only">(opens in new tab)</span>{/if}
 </a>

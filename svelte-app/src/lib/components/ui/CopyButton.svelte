@@ -3,7 +3,7 @@
   import Check from '@jis3r/icons/icons/check'
   import X from '@jis3r/icons/icons/x'
   import type { HTMLButtonAttributes } from 'svelte/elements'
-  import { linkStyles, type LinkVisualProps } from './linkStyles'
+  import { linkStyles, underlineStyles, type LinkVisualProps } from './linkStyles'
   import LinkContent from './LinkContent.svelte'
   import { buttonVariants, type ButtonVariant, type ButtonSize } from './Button.svelte'
   import { useCopy } from './useCopy.svelte.js'
@@ -26,7 +26,7 @@
     iconPosition = 'left',
     iconSize = 16,
     iconVisibility = 'hover',
-    underline = false,
+    underline = 'none',
     variant,
     size,
     class: className,
@@ -39,14 +39,20 @@
     onpointerleave,
     onkeydown,
     onkeyup,
+    onfocus,
     onblur,
     ...rest
   }: Props = $props()
 
-  let hovered = $state(false)
-  const clipboard = useCopy(() => value, { resetAfter: COPY_FEEDBACK_MS, keepWhile: () => hovered })
-  const animation = useIconAnimation()
-  let pressed = $state(false)
+  const animation = useIconAnimation(
+    () => 0,
+    () => 'press'
+  )
+  const clipboard = useCopy(() => value, {
+    resetAfter: COPY_FEEDBACK_MS,
+    keepWhile: () => animation.hovered,
+  })
+  const pressed = $derived(animation.pressed)
   const showCopied = $derived(clipboard.status === 'copied' && !pressed)
 </script>
 
@@ -54,39 +60,43 @@
   {...rest}
   type="button"
   style:--copy-transition-duration={`${COPY_TRANSITION_MS}ms`}
-  class={variant ? cn(buttonVariants({ variant, size }), className) : linkStyles(underline, cn('text-left', className))}
-  data-visible={iconVisibility}
+  class={variant
+    ? cn(buttonVariants({ variant, size }), 'group/link gap-0', underlineStyles(underline), className)
+    : linkStyles(underline, className)}
   onpointerenter={(event) => {
-    if (event.pointerType !== 'touch') hovered = true
+    animation.pointerenter(event)
     onpointerenter?.(event)
   }}
   onpointerdown={(event) => {
-    if (event.button === 0) pressed = true
+    if (event.button === 0) animation.press()
     onpointerdown?.(event)
   }}
   onpointerup={(event) => {
-    pressed = false
+    animation.release()
     onpointerup?.(event)
   }}
   onpointercancel={(event) => {
-    pressed = false
+    animation.release()
     onpointercancel?.(event)
   }}
   onpointerleave={(event) => {
-    hovered = false
-    pressed = false
+    animation.pointerleave()
     onpointerleave?.(event)
   }}
   onkeydown={(event) => {
-    if (event.key === ' ' || event.key === 'Enter') pressed = true
+    if (event.key === ' ' || event.key === 'Enter') animation.press()
     onkeydown?.(event)
   }}
   onkeyup={(event) => {
-    if (event.key === ' ' || event.key === 'Enter') pressed = false
+    if (event.key === ' ' || event.key === 'Enter') animation.release()
     onkeyup?.(event)
   }}
+  onfocus={(event) => {
+    animation.focus(event)
+    onfocus?.(event)
+  }}
   onblur={(event) => {
-    pressed = false
+    animation.blur()
     onblur?.(event)
   }}
   onclick={async (event) => {
@@ -100,13 +110,16 @@
     {iconSize}
     iconVisibility={pressed || clipboard.status !== 'idle' ? 'always' : iconVisibility}
     animate={pressed && animation.motionAllowed}
-    swapDuration={animation.motionAllowed ? COPY_TRANSITION_MS : 0}
+    swapDuration={COPY_TRANSITION_MS}
+    reduceMotion={!animation.motionAllowed}
   >
-    <span class="grid justify-items-start text-left">
+    <span class="relative inline-grid justify-items-start text-left">
       <span
         class={cn(
-          'col-start-1 row-start-1 transition-opacity duration-(--copy-transition-duration) motion-reduce:transition-none',
-          showCopied || (clipboard.status === 'error' && !pressed) ? 'opacity-0' : 'opacity-100'
+          'transition-opacity duration-(--copy-transition-duration) motion-reduce:transition-none',
+          showCopied || (clipboard.status === 'error' && !pressed)
+            ? 'absolute left-0 top-0 opacity-0'
+            : 'relative opacity-100'
         )}
         aria-hidden={showCopied || (clipboard.status === 'error' && !pressed)}
       >
@@ -114,15 +127,15 @@
       </span>
       <span
         class={cn(
-          'col-start-1 row-start-1 transition-opacity duration-(--copy-transition-duration) motion-reduce:transition-none',
-          showCopied ? 'opacity-100' : 'opacity-0'
+          'transition-opacity duration-(--copy-transition-duration) motion-reduce:transition-none',
+          showCopied ? 'relative opacity-100' : 'absolute left-0 top-0 opacity-0'
         )}
         aria-hidden={!showCopied}>Copied</span
       >
       <span
         class={cn(
-          'col-start-1 row-start-1 transition-opacity duration-(--copy-transition-duration) motion-reduce:transition-none',
-          clipboard.status === 'error' && !pressed ? 'opacity-100' : 'opacity-0'
+          'transition-opacity duration-(--copy-transition-duration) motion-reduce:transition-none',
+          clipboard.status === 'error' && !pressed ? 'relative opacity-100' : 'absolute left-0 top-0 opacity-0'
         )}
         aria-hidden={clipboard.status !== 'error' || pressed}>Failed</span
       >

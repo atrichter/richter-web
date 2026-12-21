@@ -2,6 +2,7 @@ import { tick } from 'svelte'
 
 const DEFAULT_COPY_RESET_MS = 2500
 const COPY_HOLD_CHECK_MS = 250
+const COPY_MAX_HOLD_MS = 10000
 
 export function useCopy(
   value: string | (() => string),
@@ -38,8 +39,10 @@ export function useCopy(
     await tick()
     if (!mounted || current !== attempt) return
     message = result === 'copied' ? 'Copied to clipboard' : 'Unable to copy to clipboard'
+    const holdUntil = Date.now() + COPY_MAX_HOLD_MS
     function resetFeedback() {
-      if (result === 'copied' && options.keepWhile?.()) {
+      // Keep success visible while hovered, with a deadline in case leave never fires.
+      if (result === 'copied' && options.keepWhile?.() && Date.now() < holdUntil) {
         timer = setTimeout(resetFeedback, COPY_HOLD_CHECK_MS)
         return
       }

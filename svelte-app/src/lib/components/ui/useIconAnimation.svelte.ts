@@ -56,6 +56,12 @@ export function useIconAnimation(delay: () => number = () => 0, mode: () => Icon
   })
 
   return {
+    get hovered() {
+      return hovered
+    },
+    get pressed() {
+      return pressed
+    },
     get motionAllowed() {
       return !reducedMotion.current
     },
