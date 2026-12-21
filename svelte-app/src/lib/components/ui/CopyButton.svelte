@@ -32,15 +32,6 @@
     class: className,
     children,
     onclick,
-    onpointerenter,
-    onpointerdown,
-    onpointerup,
-    onpointercancel,
-    onpointerleave,
-    onkeydown,
-    onkeyup,
-    onfocus,
-    onblur,
     ...rest
   }: Props = $props()
 
@@ -52,6 +43,7 @@
     resetAfter: COPY_FEEDBACK_MS,
     keepWhile: () => animation.hovered,
   })
+  const events = $derived(animation.events<HTMLButtonElement>(rest, { keys: ['Enter', ' '] }))
   const pressed = $derived(animation.pressed)
   const showCopied = $derived(clipboard.status === 'copied' && !pressed)
 </script>
@@ -63,42 +55,7 @@
   class={variant
     ? cn(buttonVariants({ variant, size }), 'group/link gap-0', underlineStyles(underline), className)
     : linkStyles(underline, className)}
-  onpointerenter={(event) => {
-    animation.pointerenter(event)
-    onpointerenter?.(event)
-  }}
-  onpointerdown={(event) => {
-    if (event.button === 0) animation.press()
-    onpointerdown?.(event)
-  }}
-  onpointerup={(event) => {
-    animation.release()
-    onpointerup?.(event)
-  }}
-  onpointercancel={(event) => {
-    animation.release()
-    onpointercancel?.(event)
-  }}
-  onpointerleave={(event) => {
-    animation.pointerleave()
-    onpointerleave?.(event)
-  }}
-  onkeydown={(event) => {
-    if (event.key === ' ' || event.key === 'Enter') animation.press()
-    onkeydown?.(event)
-  }}
-  onkeyup={(event) => {
-    if (event.key === ' ' || event.key === 'Enter') animation.release()
-    onkeyup?.(event)
-  }}
-  onfocus={(event) => {
-    animation.focus(event)
-    onfocus?.(event)
-  }}
-  onblur={(event) => {
-    animation.blur()
-    onblur?.(event)
-  }}
+  {...events}
   onclick={async (event) => {
     onclick?.(event)
     if (!event.defaultPrevented) await clipboard.copy()

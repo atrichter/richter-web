@@ -27,15 +27,6 @@
     children,
     target,
     rel,
-    onpointerenter,
-    onpointerleave,
-    onpointerdown,
-    onpointerup,
-    onpointercancel,
-    onkeydown,
-    onkeyup,
-    onfocus,
-    onblur,
     ...rest
   }: Props = $props()
 
@@ -45,6 +36,7 @@
     () => (visibility === 'always' ? 0 : LINK_REVEAL_DURATION_MS - ICON_ANIMATION_LEAD_MS),
     () => iconAnimation
   )
+  const events = $derived(animation.events<HTMLAnchorElement>(rest, { keys: ['Enter'] }))
 </script>
 
 <a
@@ -53,42 +45,7 @@
   target={target ?? (external ? '_blank' : undefined)}
   rel={rel ?? (external ? 'noopener noreferrer' : undefined)}
   class={linkStyles(underline, className)}
-  onpointerenter={(event) => {
-    animation.pointerenter(event)
-    onpointerenter?.(event)
-  }}
-  onpointerleave={(event) => {
-    animation.pointerleave()
-    onpointerleave?.(event)
-  }}
-  onpointerdown={(event) => {
-    if (event.button === 0) animation.press()
-    onpointerdown?.(event)
-  }}
-  onpointerup={(event) => {
-    animation.release()
-    onpointerup?.(event)
-  }}
-  onpointercancel={(event) => {
-    animation.release()
-    onpointercancel?.(event)
-  }}
-  onkeydown={(event) => {
-    if (event.key === 'Enter') animation.press()
-    onkeydown?.(event)
-  }}
-  onkeyup={(event) => {
-    if (event.key === 'Enter') animation.release()
-    onkeyup?.(event)
-  }}
-  onfocus={(event) => {
-    animation.focus(event)
-    onfocus?.(event)
-  }}
-  onblur={(event) => {
-    animation.blur()
-    onblur?.(event)
-  }}
+  {...events}
 >
   <LinkContent
     icon={icon ?? (external ? ArrowUpRight : undefined)}
