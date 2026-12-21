@@ -15,10 +15,10 @@
     <h2 class="footer-heading">Explore</h2>
     <ul>
       <li>
-        <Link class="text-gray hover:text-slate" icon={ArrowRight} href="/theme">Theme</Link>
+        <Link class="text-gray hover:text-slate" external href="/resume.pdf">Resume</Link>
       </li>
       <li>
-        <Link class="text-gray hover:text-slate" external href="/resume.pdf">Resume</Link>
+        <Link class="text-gray hover:text-slate" icon={ArrowRight} href="/theme">Theme</Link>
       </li>
     </ul>
   </div>
