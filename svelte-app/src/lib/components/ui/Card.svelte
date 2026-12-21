@@ -45,6 +45,7 @@
 
 <script lang="ts">
   import type { Snippet } from 'svelte'
+  import type { HTMLAnchorAttributes } from 'svelte/elements'
   import { spacingClasses, type Spacing } from '$lib/spacing'
   import { cn } from '$lib/utils'
   import { contrastingText } from '$lib/theme'
@@ -63,7 +64,10 @@
     gap?: Spacing
     media?: Snippet
     children?: Snippet
-  } & ({ href: string; linkLabel: string } | { href?: undefined; linkLabel?: never })
+  } & (
+    | { href: string; linkLabel: string; target?: HTMLAnchorAttributes['target'] }
+    | { href?: undefined; linkLabel?: never; target?: never }
+  )
 
   let {
     class: className,
@@ -81,11 +85,13 @@
     children,
     href,
     linkLabel,
+    target,
   }: Props = $props()
 </script>
 
 <div
   class={cn(
+    'card',
     cardVariants({ variant, radius, shadow, orientation }),
     border !== undefined && (border ? 'border border-border' : 'border-0'),
     radius && radius !== 'none' && 'overflow-hidden',
@@ -96,7 +102,14 @@
   style:color={color ? contrastingText(themeColors[color]) : undefined}
 >
   {#if media}
-    <div class={cn('min-w-0', (orientation === 'left' || orientation === 'right') && 'w-1/2 shrink-0', mediaClass)}>
+    <div
+      class={cn(
+        'card-media min-w-0',
+        href && 'overflow-hidden',
+        (orientation === 'left' || orientation === 'right') && 'w-1/2 shrink-0',
+        mediaClass
+      )}
+    >
       {@render media()}
     </div>
   {/if}
@@ -116,8 +129,26 @@
   {#if href}
     <a
       {href}
+      {target}
+      rel={target === '_blank' ? 'noopener noreferrer' : undefined}
       aria-label={linkLabel}
-      class="absolute inset-0 z-10 focus-visible:outline-2 focus-visible:-outline-offset-2"
+      class="card-link absolute inset-0 z-10 focus-visible:outline-2 focus-visible:-outline-offset-2"
     ></a>
   {/if}
 </div>
+
+<style>
+  @media (prefers-reduced-motion: no-preference) {
+    .card:has(> .card-link) .card-media :global(img),
+    .card:has(> .card-link) .card-media :global(video) {
+      transition: transform 300ms ease;
+    }
+
+    .card:has(> .card-link:hover) .card-media :global(img),
+    .card:has(> .card-link:focus-visible) .card-media :global(img),
+    .card:has(> .card-link:hover) .card-media :global(video),
+    .card:has(> .card-link:focus-visible) .card-media :global(video) {
+      transform: scale(1.05);
+    }
+  }
+</style>
