@@ -152,29 +152,4 @@
       <CopyButton value="copied text">Copy</CopyButton>
     </div>
   </section>
-
-  <section class="cards container layout-grid">
-    <div class="col-span-4 lg:col-span-12">
-      <h2>Cards</h2>
-      <p>Reusable UI card with optional media, text, and link.</p>
-    </div>
-
-    <div class="col-span-4 lg:col-span-4">
-      <Card>
-        <h3 class="mt-0">Card example</h3>
-        <h4>This is a card</h4>
-        <p>Put any markup in the body. The shell only handles the frame, media slot, and padding.</p>
-        <a href="/">Go home</a>
-      </Card>
-    </div>
-    <div class="col-span-4 lg:col-span-4">
-      <Card>
-        {#snippet media()}
-          <img src="/web-app-manifest-512x512.png" alt="" />
-        {/snippet}
-        <h3 class="mt-0">With media</h3>
-        <p>Pass a media snippet for content above the padded body.</p>
-      </Card>
-    </div>
-  </section>
 </main>

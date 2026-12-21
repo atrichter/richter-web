@@ -45,7 +45,9 @@
   })
   const events = $derived(animation.events<HTMLButtonElement>(rest, { keys: ['Enter', ' '] }))
   const pressed = $derived(animation.pressed)
-  const showCopied = $derived(clipboard.status === 'copied' && !pressed)
+  const labelPressed = $derived(pressed && !animation.keyboardPressed)
+  const showCopied = $derived(clipboard.status === 'copied' && !labelPressed)
+  const labelId = $props.id()
 </script>
 
 <button
@@ -55,6 +57,7 @@
   class={variant
     ? cn(buttonVariants({ variant, size }), 'group/link gap-0', underlineStyles(underline), className)
     : linkStyles(underline, className)}
+  aria-labelledby={rest['aria-labelledby'] ?? (rest['aria-label'] ? undefined : labelId)}
   {...events}
   onclick={async (event) => {
     onclick?.(event)
@@ -70,33 +73,34 @@
     swapDuration={COPY_TRANSITION_MS}
     reduceMotion={!animation.motionAllowed}
   >
-    <span class="relative inline-grid justify-items-start text-left">
+    <!-- Width changes with the active label by design; outgoing labels stay on one line. -->
+    <span id={labelId} class="relative inline-grid justify-items-start text-left">
       <span
         class={cn(
-          'transition-opacity duration-(--copy-transition-duration) motion-reduce:transition-none',
-          showCopied || (clipboard.status === 'error' && !pressed)
+          'whitespace-nowrap transition-opacity duration-(--copy-transition-duration) motion-reduce:transition-none',
+          showCopied || (clipboard.status === 'error' && !labelPressed)
             ? 'absolute left-0 top-0 opacity-0'
             : 'relative opacity-100'
         )}
-        aria-hidden={showCopied || (clipboard.status === 'error' && !pressed)}
+        aria-hidden={showCopied || (clipboard.status === 'error' && !labelPressed)}
       >
         {@render children?.()}
       </span>
       <span
         class={cn(
-          'transition-opacity duration-(--copy-transition-duration) motion-reduce:transition-none',
+          'whitespace-nowrap transition-opacity duration-(--copy-transition-duration) motion-reduce:transition-none',
           showCopied ? 'relative opacity-100' : 'absolute left-0 top-0 opacity-0'
         )}
         aria-hidden={!showCopied}>Copied</span
       >
       <span
         class={cn(
-          'transition-opacity duration-(--copy-transition-duration) motion-reduce:transition-none',
+          'whitespace-nowrap transition-opacity duration-(--copy-transition-duration) motion-reduce:transition-none',
           clipboard.status === 'error' && !pressed ? 'relative opacity-100' : 'absolute left-0 top-0 opacity-0'
         )}
-        aria-hidden={clipboard.status !== 'error' || pressed}>Failed</span
+        aria-hidden={clipboard.status !== 'error' || labelPressed}>Failed</span
       >
     </span>
   </LinkContent>
+  <span class="sr-only" role="status" aria-live="polite" aria-atomic="true">{clipboard.message}</span>
 </button>
-<span class="sr-only" role="status" aria-live="polite" aria-atomic="true">{clipboard.message}</span>

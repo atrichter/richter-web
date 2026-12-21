@@ -27,7 +27,7 @@
       'pointer-events-none grid transition-[grid-template-columns,opacity] duration-(--link-reveal-duration) ease-[ease] motion-reduce:transition-none',
       iconVisibility === 'always'
         ? 'grid-cols-[minmax(0,1fr)] opacity-100'
-        : 'grid-cols-[minmax(0,0fr)] opacity-0 group-hover/link:grid-cols-[minmax(0,1fr)] group-hover/link:opacity-100 group-focus-visible/link:grid-cols-[minmax(0,1fr)] group-focus-visible/link:opacity-100'
+        : 'grid-cols-[minmax(0,0fr)] opacity-0 group-hover/link:grid-cols-[minmax(0,1fr)] group-hover/link:opacity-100 group-focus-visible/link:grid-cols-[minmax(0,1fr)] group-focus-visible/link:opacity-100 [@media(hover:none)]:grid-cols-[minmax(0,1fr)] [@media(hover:none)]:opacity-100'
     )}
     style:--link-reveal-duration={`${LINK_REVEAL_DURATION_MS}ms`}
     aria-hidden="true"

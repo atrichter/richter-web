@@ -12,7 +12,7 @@ export type LinkVisualProps = {
   underline?: 'hover' | 'always' | 'none'
 }
 
-export function underlineStyles(underline: NonNullable<LinkVisualProps['underline']> = 'hover') {
+export function underlineStyles(underline: NonNullable<LinkVisualProps['underline']> = 'none') {
   return cn(
     'underline-offset-4',
     underline === 'always'
@@ -23,7 +23,7 @@ export function underlineStyles(underline: NonNullable<LinkVisualProps['underlin
   )
 }
 
-export function linkStyles(underline: NonNullable<LinkVisualProps['underline']> = 'hover', className?: ClassValue) {
+export function linkStyles(underline: NonNullable<LinkVisualProps['underline']> = 'none', className?: ClassValue) {
   return cn(
     'group/link inline-flex w-fit items-center cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-current',
     underlineStyles(underline),
