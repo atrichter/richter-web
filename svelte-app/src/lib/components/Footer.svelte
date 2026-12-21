@@ -30,9 +30,7 @@
         <CopyButton class="text-gray hover:text-slate" value="andrewrichter22@gmail.com">Email</CopyButton>
       </li>
       <li>
-        <Link class="text-gray hover:text-slate" external href="https://github.com/atrichter/richter-website">
-          Github
-        </Link>
+        <Link class="text-gray hover:text-slate" external href="https://github.com/atrichter">Github</Link>
       </li>
       <li>
         <Link class="text-gray hover:text-slate" external href="https://www.linkedin.com/in/andrewtrichter/">
