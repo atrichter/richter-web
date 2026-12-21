@@ -24,7 +24,7 @@
     value,
     icon = Copy,
     iconPosition = 'left',
-    iconSize = 16,
+    iconSize,
     iconVisibility = 'hover',
     underline = 'none',
     variant,

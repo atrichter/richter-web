@@ -20,7 +20,7 @@
     icon,
     iconPosition,
     iconVisibility,
-    iconSize = 16,
+    iconSize,
     iconAnimation = 'press',
     underline = 'none',
     class: className,

@@ -7,7 +7,7 @@
   let {
     icon: Icon,
     iconPosition = 'left',
-    iconSize = 16,
+    iconSize,
     iconVisibility = 'hover',
     animate = false,
     swapDuration = 0,
@@ -36,12 +36,13 @@
     <span class="flex min-w-0">
       <span
         class={cn(
-          'flex shrink-0',
+          'flex shrink-0 [&_svg]:block [&_svg]:size-(--link-icon-size)!',
           iconPosition === 'left' ? 'pr-1' : 'pl-1',
           iconVisibility === 'hover' &&
             'transition-transform duration-(--link-reveal-duration) ease-[ease] group-hover/link:translate-x-0 group-focus-visible/link:translate-x-0 [@media(hover:none)]:translate-x-0 motion-reduce:transition-none motion-reduce:translate-none',
           iconVisibility === 'hover' && (iconPosition === 'left' ? '-translate-x-full' : 'translate-x-full')
         )}
+        style:--link-icon-size={iconSize === undefined ? '1em' : `${iconSize}px`}
       >
         {#if swapDuration > 0}
           <span class="grid">
