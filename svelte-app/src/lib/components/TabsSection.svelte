@@ -2,7 +2,7 @@
   import type { Snippet } from 'svelte'
   import type { ChoiceOption } from '$lib/components/ui/types'
 
-  export type TabsSectionItem = ChoiceOption & {
+  export type SelectionPanelItem = ChoiceOption & {
     content: Snippet
   }
 </script>
@@ -26,7 +26,7 @@
   }: {
     id: string
     label: string
-    items: TabsSectionItem[]
+    items: SelectionPanelItem[]
     activeValue?: string
     defaultValue?: string
     placeholder?: string
@@ -38,7 +38,8 @@
   let selected = $derived(
     items.find((item) => item.value === activeValue) ?? items.find((item) => item.value === defaultValue) ?? items[0]
   )
-  let sidebarItems = $derived(items.filter((item) => item.value !== defaultValue))
+  // The mobile menu resets to the default through its placeholder
+  let mobileItems = $derived(items.filter((item) => item.value !== defaultValue))
   let panel: HTMLDivElement | undefined = $state()
   let mobileMenu: HTMLDivElement | undefined = $state()
   let mobileStuck = $state(false)
@@ -63,9 +64,10 @@
     }
   })
 
-  async function revealTab(index: number) {
-    if (items[index]?.value === selected?.value) return
-    selectTab(index)
+  async function select(value: string, reveal: boolean) {
+    if (value === selected?.value) return
+    activeValue = value
+    if (!reveal) return
     await tick()
     if (!panel) return
 
@@ -76,16 +78,11 @@
       behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
     })
   }
-
-  function selectTab(index: number) {
-    const item = items[index]
-    if (item) activeValue = item.value
-  }
 </script>
 
 {#if selected}
   <div
-    class={cn('tabs-section md:grid md:grid-cols-4 md:gap-x-4 lg:grid-cols-12', className)}
+    class={cn('selection-panel md:grid md:grid-cols-4 md:gap-x-4 lg:grid-cols-12', className)}
     style:--section-sticky-top={stickyOffset}
   >
     <div bind:this={mobileMenu} class="section-mobile sticky z-20 bg-background md:hidden" class:stuck={mobileStuck}>
@@ -94,11 +91,11 @@
         {placeholder}
         value={selected.value === defaultValue ? undefined : selected.value}
         showPlaceholder={!!defaultValue}
-        options={sidebarItems}
+        options={mobileItems}
         class="w-full"
         onchange={(value) => {
-          const index = items.findIndex((item) => item.value === (value ?? defaultValue))
-          if (index >= 0) void revealTab(index)
+          const next = value ?? defaultValue
+          if (next) void select(next, true)
         }}
       />
     </div>
@@ -107,14 +104,10 @@
       <ListSelect
         {id}
         {label}
-        options={sidebarItems}
+        options={items}
         activeValue={selected.value}
         panelId={`${id}-panel`}
-        onselect={(nextValue, source) => {
-          const index = items.findIndex((item) => item.value === nextValue)
-          if (source === 'click') void revealTab(index)
-          else selectTab(index)
-        }}
+        onselect={(value, source) => void select(value, source === 'click')}
       />
     </div>
 
@@ -123,9 +116,9 @@
         <div
           bind:this={panel}
           id={`${id}-panel`}
-          role="tabpanel"
+          role="region"
           aria-label={selected.label}
-          tabindex="0"
+          tabindex={panelMaxHeight ? 0 : undefined}
           class:scroll-panel={!!panelMaxHeight}
           style:max-height={panelMaxHeight}
         >
