@@ -16,7 +16,9 @@
     "fmt:check": "prettier --check ."
   },
   "dependencies": {
+    "@internationalized/date": "^3.12.4",
     "@jis3r/icons": "^2.9.0",
+    "bits-ui": "^2.24.3",
     "clsx": "^2.1.1",
     "motion": "^13.4.0",
     "tailwind-merge": "^3.7.0",

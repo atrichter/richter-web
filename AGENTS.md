@@ -19,6 +19,7 @@ If a task doesn't specify which app, assume `svelte-app/`. Each folder above als
 
 - SvelteKit 2 + Svelte 5 (runes), TypeScript, Vite 7
 - Styling: Tailwind CSS v4 (via `@tailwindcss/vite`), plus `tailwind-merge` / `tailwind-variants` for variant-driven components
+- UI primitives: Bits UI for the select interaction, styled locally with Tailwind
 - Content: local TypeScript and Svelte files
 - Adapter: `@sveltejs/adapter-vercel` for Vercel
 
