@@ -36,14 +36,14 @@
   let focusValue = $derived(options.some((item) => item.value === activeValue) ? activeValue : options[0]?.value)
 
   function handleKeys(event: KeyboardEvent, index: number) {
+    if (event.altKey || event.ctrlKey || event.metaKey) return
+
     let next: number
     switch (event.key) {
       case 'ArrowDown':
-      case 'ArrowRight':
         next = (index + 1) % options.length
         break
       case 'ArrowUp':
-      case 'ArrowLeft':
         next = (index - 1 + options.length) % options.length
         break
       case 'Home':
@@ -57,37 +57,34 @@
     }
     event.preventDefault()
     onselect(options[next].value, 'keyboard')
-    document.getElementById(`${id}-tab-${options[next].value}`)?.focus()
+    document.getElementById(`${id}-option-${options[next].value}`)?.focus()
   }
 </script>
 
-<div role="tablist" aria-label={label} aria-orientation="vertical" class={cn('flex flex-col', className)}>
-  {#each groups as group}
-    {#if group.label}
-      <small class="mb-1">{group.label}</small>
-    {/if}
-    <div aria-hidden="true" class="border-t border-border"></div>
-    {#each group.items as item, position (item.value)}
-      {#if position > 0}
-        <div aria-hidden="true" class="border-t border-border"></div>
+<div role="listbox" aria-label={label} aria-controls={panelId} class={cn('flex flex-col gap-6', className)}>
+  {#each groups as group, groupIndex}
+    <div
+      role={group.label ? 'group' : 'presentation'}
+      aria-labelledby={group.label ? `${id}-group-${groupIndex}` : undefined}
+    >
+      {#if group.label}
+        <small id={`${id}-group-${groupIndex}`} class="mb-1 block">{group.label}</small>
       {/if}
-      <Button
-        variant={activeValue === item.value ? 'default' : 'ghost'}
-        size="sm"
-        role="tab"
-        id={`${id}-tab-${item.value}`}
-        aria-selected={activeValue === item.value}
-        aria-controls={panelId}
-        tabindex={focusValue === item.value ? 0 : -1}
-        class="h-auto min-h-6 justify-start rounded-none border-0 whitespace-normal px-2 py-1 text-left shadow-none"
-        onclick={() => onselect(item.value, 'click')}
-        onkeydown={(event) =>
-          handleKeys(
-            event,
-            options.findIndex((tab) => tab.value === item.value)
-          )}>{item.label}</Button
-      >
-    {/each}
-    <div aria-hidden="true" class="mb-6 border-t border-border"></div>
+      {#each group.items as item (item.value)}
+        <Button
+          variant={activeValue === item.value ? 'default' : 'ghost'}
+          size="sm"
+          role="option"
+          id={`${id}-option-${item.value}`}
+          aria-selected={activeValue === item.value}
+          tabindex={focusValue === item.value ? 0 : -1}
+          class="h-auto min-h-6 w-full justify-start rounded-none border-x-0 border-t border-b-0 border-border px-2 py-1 text-left whitespace-normal shadow-none last:border-b pointer-coarse:min-h-11"
+          onclick={() => onselect(item.value, 'click')}
+          onkeydown={(event) => handleKeys(event, options.indexOf(item))}
+        >
+          {item.label}
+        </Button>
+      {/each}
+    </div>
   {/each}
 </div>
