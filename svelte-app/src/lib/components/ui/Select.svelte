@@ -1,11 +1,3 @@
-<script lang="ts" module>
-  export type SelectOption = {
-    value: string
-    label: string
-    group?: string
-  }
-</script>
-
 <script lang="ts">
   import { Select } from 'bits-ui'
   import { tick } from 'svelte'
@@ -14,6 +6,7 @@
   import { buttonVariants } from './Button.svelte'
   import { useIconAnimation } from './useIconAnimation.svelte.js'
   import { cn } from '$lib/utils'
+  import type { ChoiceOption } from '$lib/components/ui/types'
 
   let {
     options,
@@ -25,7 +18,7 @@
     showPlaceholder = true,
     class: className,
   }: {
-    options: SelectOption[]
+    options: ChoiceOption[]
     value?: string
     label: string
     disabled?: boolean
@@ -86,7 +79,7 @@
   }
 
   let groups = $derived.by(() => {
-    const result: { label?: string; options: SelectOption[] }[] = []
+    const result: { label?: string; options: ChoiceOption[] }[] = []
     for (const option of options) {
       const last = result[result.length - 1]
       if (!last || last.label !== option.group) {
@@ -112,11 +105,11 @@
   }}
 />
 
-{#snippet item(option: SelectOption)}
+{#snippet item(option: ChoiceOption)}
   <Select.Item
     value={option.value}
     label={option.label}
-    class="flex cursor-pointer items-center justify-between gap-2 rounded-none px-2.5 py-1.5 text-sm outline-none data-highlighted:bg-ink/10 data-selected:bg-ink data-selected:text-paper data-selected:data-highlighted:bg-ink/85"
+    class="flex cursor-pointer items-center justify-between gap-2 rounded-none px-3 p-2 text-sm outline-none data-highlighted:bg-ink/10 data-selected:bg-ink data-selected:text-paper data-selected:data-highlighted:bg-ink/85"
   >
     {option.label}
     <span aria-hidden="true" class="pointer-events-none inline-flex size-4 shrink-0 items-center justify-center">
@@ -169,7 +162,7 @@
           <Select.Item
             value={emptyValue}
             label={placeholder}
-            class="flex cursor-pointer items-center px-2.5 py-1.5 text-sm text-gray outline-none data-highlighted:bg-ink/10"
+            class="flex cursor-pointer items-center px-3 py-2 text-sm text-gray outline-none data-highlighted:bg-ink/10"
           >
             {placeholder}
           </Select.Item>

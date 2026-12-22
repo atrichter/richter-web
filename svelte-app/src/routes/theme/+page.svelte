@@ -8,6 +8,20 @@
   import Button from '$lib/components/ui/Button.svelte'
   import Link from '$lib/components/ui/Link.svelte'
   import CopyButton from '$lib/components/ui/CopyButton.svelte'
+  import Select from '$lib/components/ui/Select.svelte'
+  import ListSelect from '$lib/components/ui/ListSelect.svelte'
+
+  let activeSelect = $state<string | undefined>()
+  let activeVerticalTab = $state<string | undefined>()
+
+  const groupedColors = [
+    { value: 'ink', label: 'Ink', group: 'Neutrals' },
+    { value: 'paper', label: 'Paper', group: 'Neutrals' },
+    { value: 'blue', label: 'Blue', group: 'Colors' },
+    { value: 'yellow', label: 'Yellow', group: 'Colors' },
+    { value: 'teal', label: 'Teal', group: 'Colors' },
+    { value: 'rose', label: 'Rose', group: 'Colors' },
+  ]
 </script>
 
 <svelte:head>
@@ -26,6 +40,7 @@
     {#each Object.entries(themeFonts) as [, font]}
       <Card
         class="col-span-4 lg:col-span-6"
+        variant="outline"
         padding={8}
         href={font.googleFontsUrl}
         linkLabel="View {font.name} on Google Fonts"
@@ -93,11 +108,12 @@
     </div>
   </section>
 
-  <section use:reveal class:reveal class="links container layout-grid">
-    <div class="col-span-4 lg:col-span-12">
-      <h2 id="links">Links</h2>
-    </div>
+  <section class="components container layout-grid">
+    <h2 class="col-span-4 lg:col-span-12">Components</h2>
 
+    <div class="col-span-4 lg:col-span-12">
+      <h3 id="links">Links</h3>
+    </div>
     <div class="col-span-4 lg:col-span-12 flex flex-wrap items-center gap-6">
       <Link href="#links" underline="hover">Underlined</Link>
       <Link href="#links" icon={ArrowRight}>Left</Link>
@@ -107,13 +123,9 @@
       <Link href="#links" icon={ArrowRight} iconAnimation="loop" iconVisibility="always">Loop</Link>
       <CopyButton value="copied text">Copy</CopyButton>
     </div>
-  </section>
-
-  <section use:reveal class:reveal class="buttons container layout-grid">
     <div class="col-span-4 lg:col-span-12">
-      <h2>Buttons</h2>
+      <h3>Buttons</h3>
     </div>
-
     <div class="col-span-4 lg:col-span-12 flex flex-wrap items-center gap-3">
       <Button>Default</Button>
       <Button variant="outline">Outline</Button>
@@ -147,6 +159,22 @@
     <div class="col-span-4 lg:col-span-12 flex flex-wrap items-center gap-3">
       <Button disabled>Disabled</Button>
       <Button variant="outline" disabled>Disabled</Button>
+    </div>
+    <div class="col-span-4 lg:col-span-12">
+      <h3>Select</h3>
+    </div>
+    <div class="col-span-2">
+      <Select label="Color" options={groupedColors} bind:value={activeSelect} />
+    </div>
+    <div class="col-span-2">
+      <ListSelect
+        id="theme-vertical-tabs"
+        label="Project tabs"
+        options={groupedColors}
+        activeValue={activeVerticalTab}
+        panelId="theme-vertical-panel"
+        onselect={(id) => (activeVerticalTab = id)}
+      />
     </div>
   </section>
 
