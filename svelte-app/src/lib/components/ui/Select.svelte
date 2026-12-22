@@ -1,11 +1,3 @@
-<script lang="ts" module>
-  export type SelectOption = {
-    value: string
-    label: string
-    group?: string
-  }
-</script>
-
 <script lang="ts">
   import { Select } from 'bits-ui'
   import { tick } from 'svelte'
@@ -14,6 +6,7 @@
   import { buttonVariants } from './Button.svelte'
   import { useIconAnimation } from './useIconAnimation.svelte.js'
   import { cn } from '$lib/utils'
+  import type { ChoiceOption } from '$lib/components/ui/types'
 
   let {
     options,
@@ -25,7 +18,7 @@
     showPlaceholder = true,
     class: className,
   }: {
-    options: SelectOption[]
+    options: ChoiceOption[]
     value?: string
     label: string
     disabled?: boolean
@@ -86,7 +79,7 @@
   }
 
   let groups = $derived.by(() => {
-    const result: { label?: string; options: SelectOption[] }[] = []
+    const result: { label?: string; options: ChoiceOption[] }[] = []
     for (const option of options) {
       const last = result[result.length - 1]
       if (!last || last.label !== option.group) {
@@ -112,7 +105,7 @@
   }}
 />
 
-{#snippet item(option: SelectOption)}
+{#snippet item(option: ChoiceOption)}
   <Select.Item
     value={option.value}
     label={option.label}
