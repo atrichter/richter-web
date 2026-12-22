@@ -9,7 +9,7 @@
   import Link from '$lib/components/ui/Link.svelte'
   import CopyButton from '$lib/components/ui/CopyButton.svelte'
   import Select from '$lib/components/ui/Select.svelte'
-  import VerticalTabs from '$lib/components/ui/VerticalTabs.svelte'
+  import ListSelect from '$lib/components/ui/ListSelect.svelte'
 
   let activeSelect = $state<string | undefined>()
   let activeVerticalTab = $state<string | undefined>()
@@ -167,7 +167,7 @@
       <Select label="Color" options={groupedColors} bind:value={activeSelect} />
     </div>
     <div class="col-span-2">
-      <VerticalTabs
+      <ListSelect
         id="theme-vertical-tabs"
         label="Project tabs"
         options={groupedColors}

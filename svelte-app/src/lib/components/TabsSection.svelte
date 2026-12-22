@@ -9,7 +9,7 @@
 
 <script lang="ts">
   import { tick } from 'svelte'
-  import VerticalTabs from '$lib/components/ui/VerticalTabs.svelte'
+  import ListSelect from '$lib/components/ui/ListSelect.svelte'
   import Select from '$lib/components/ui/Select.svelte'
   import { cn } from '$lib/utils'
 
@@ -104,7 +104,7 @@
     </div>
 
     <div class="section-sidebar sticky hidden self-start md:col-span-1 md:block lg:col-span-3">
-      <VerticalTabs
+      <ListSelect
         {id}
         {label}
         options={sidebarItems}
