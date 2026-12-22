@@ -113,6 +113,8 @@
 
     <div class="min-w-0 md:col-span-3 lg:col-span-9">
       {#key selected.value}
+        <!-- The bounded region needs keyboard focus so its content can be scrolled. -->
+        <!-- svelte-ignore a11y_no_noninteractive_tabindex -->
         <div
           bind:this={panel}
           id={`${id}-panel`}
