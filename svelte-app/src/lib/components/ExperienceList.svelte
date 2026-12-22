@@ -1,4 +1,4 @@
-<script context="module" lang="ts">
+<script lang="ts" module>
   import type { Component } from 'svelte'
 
   export type ListItem = {
@@ -16,17 +16,16 @@
   import Button from '$lib/components/ui/Button.svelte'
   import { reveal } from '$lib/actions/reveal'
 
-  export let items: ListItem[] = []
+  let { items = [] }: { items?: ListItem[] } = $props()
 </script>
 
-<ul class="m-0 p-0">
+<ul class="pl-0">
   {#each items as item}
     <li
       use:reveal
-      class:reveal
       class="layout-grid border-b-[0.5px] first:border-t-[0.5px] border-ink py-16 before:content-none sm:gap-4 lg:grid-cols-10"
     >
-      <small class="m-0 col-start-3 col-span-2 row-start-1 text-right lg:col-span-1 lg:col-start-1 lg:text-left">
+      <small class="col-start-3 col-span-2 row-start-1 text-right lg:col-span-1 lg:col-start-1 lg:text-left">
         {item.date}
       </small>
       <div class="row-start-2 col-span-4 lg:col-span-2 lg:col-start-3 lg:row-start-auto">
